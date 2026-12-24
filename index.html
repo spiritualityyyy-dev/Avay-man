@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11111b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="آوای من">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>آوای من | موزیک‌پلیر</title>
+<style>
+:root{color-scheme:dark;--bg:#11111b;--panel:#1b1b29;--muted:#a5a3b5;--accent:#d9a2c7;--line:#343345}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#40304c 0,transparent 55%),var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+main{max-width:480px;margin:auto;padding:20px 0 34px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.brand{font-size:25px;font-weight:800}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+button{border:0;color:inherit;font:inherit;cursor:pointer}.round{width:44px;height:44px;border-radius:50%;background:var(--panel);font-size:23px}
+.art{width:min(78vw,310px);aspect-ratio:1;margin:0 auto 28px;border-radius:28px;background:linear-gradient(145deg,#28234b,#986c9d 55%,#e5a67c);display:grid;place-items:center;box-shadow:0 20px 55px #0008;position:relative;overflow:hidden}.art:before,.art:after{content:"";position:absolute;border:1px solid #ffffff44;border-radius:50%;width:78%;height:78%}.art:after{width:58%;height:58%}.symbol{font-size:95px;z-index:1}.art img{position:absolute;width:100%;height:100%;object-fit:cover;z-index:2}
+.info{display:flex;align-items:center;gap:12px;margin:0 0 22px}.infoText{min-width:0;flex:1}.title{font-size:22px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{font-size:13px;color:var(--muted);margin-top:6px}.heart{background:none;color:#ef7797;font-size:25px}
+input[type=range]{width:100%;accent-color:var(--accent)}.times{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:11px;margin-top:4px}
+.controls{display:flex;justify-content:space-between;align-items:center;direction:ltr;margin:23px 0}.ctrl{background:none;font-size:23px;padding:8px}.ctrl.active{color:var(--accent)}.play{height:68px;width:68px;border-radius:50%;background:#fff;color:#181522;font-size:27px}
+.volume{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.volume input{flex:1}
+.section{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px}.section strong{font-size:17px}.muted{color:var(--muted);font-size:11px}
+.list{display:grid;gap:7px}.song{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:10px;border-radius:14px;background:var(--panel)}.song.current{outline:1px solid var(--accent);background:#302638}.thumb{width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,#51446e,#c48b9b);display:grid;place-items:center;font-size:22px;flex-shrink:0}.songmeta{min-width:0;flex:1}.songname{font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.songartist{font-size:11px;color:var(--muted);margin-top:4px}.upload{display:block;text-align:center;padding:16px;border:1px dashed #555067;border-radius:15px;margin-top:15px;color:var(--accent);font-size:13px;cursor:pointer}.empty{text-align:center;color:var(--muted);font-size:12px;padding:20px}.installhint{font-size:11px;color:var(--muted);line-height:1.9;margin-top:20px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="brand">آوای من<span style="color:var(--accent)">.</span></div><div class="sub">موسیقی، در لحظه زندگی کن</div></div><button class="round" id="addtop" aria-label="افزودن آهنگ">＋</button></header>
+<div class="art" id="art"><div class="symbol">♫</div></div>
+<div class="info"><div class="infoText"><div class="title" id="title">هنوز آهنگی انتخاب نشده</div><div class="artist" id="artist">کتابخانه موسیقی شما</div></div><button class="heart" id="like">♡</button></div>
+<audio id="audio" preload="metadata"></audio>
+<input id="seek" type="range" min="0" max="1000" value="0"><div class="times"><span id="elapsed">00:00</span><span id="total">00:00</span></div>
+<div class="controls"><button class="ctrl" id="shuffle">⤨</button><button class="ctrl" id="prev">⏮</button><button class="play" id="play">▶</button><button class="ctrl" id="next">⏭</button><button class="ctrl" id="repeat">↻</button></div>
+<div class="volume"><span>🔈</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"><span>🔊</span></div>
+<div class="section"><strong>صف پخش</strong><span class="muted" id="count">۰ آهنگ</span></div><div class="list" id="playlist"><div class="empty">برای شروع، آهنگ‌های خودت را اضافه کن.</div></div>
+<label class="upload" for="files">＋ افزودن موسیقی از آیفون · انتخاب فایل</label><input hidden type="file" id="files" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple>
+<div class="installhint">برای نصب روی آیفون: این صفحه را در Safari باز کن، دکمه Share را بزن و سپس Add to Home Screen را انتخاب کن.</div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),audio=$('audio');let tracks=[],index=-1,shuffle=false,repeat=0,liked=false;
+const fmt=t=>Number.isFinite(t)?[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':'):'00:00';
+function paint(){let t=tracks[index];$('title').textContent=t?t.name:'هنوز آهنگی انتخاب نشده';$('artist').textContent=t?'فایل محلی':'کتابخانه موسیقی شما';$('art').innerHTML='<div class="symbol">♫</div>'; $('like').textContent=liked?'♥':'♡';$('count').textContent=tracks.length+' آهنگ';$('play').textContent=audio.paused?'▶':'Ⅱ';$('playlist').innerHTML='';if(!tracks.length)$('playlist').innerHTML='<div class="empty">برای شروع، آهنگ‌های خودت را اضافه کن.</div>';tracks.forEach((s,i)=>{let b=document.createElement('button');b.className='song'+(i===index?' current':'');let th=document.createElement('div');th.className='thumb';th.textContent='♫';let m=document.createElement('div');m.className='songmeta';let n=document.createElement('div');n.className='songname';n.textContent=s.name;let a=document.createElement('div');a.className='songartist';a.textContent='فایل محلی';m.append(n,a);b.append(th,m);b.onclick=()=>load(i,true);$('playlist').append(b)})}
+function load(i,play){if(!tracks.length)return;index=(i+tracks.length)%tracks.length;liked=false;audio.src=URL.createObjectURL(tracks[index].file);audio.load();paint();if(play)audio.play().catch(()=>{})}
+$('files').onchange=e=>{[...e.target.files].forEach(f=>tracks.push({file:f,name:f.name.replace(/\.[^.]+$/,'')}));if(index<0&&tracks.length)load(0,false);else paint();e.target.value=''};
+$('addtop').onclick=()=>$('files').click();$('play').onclick=()=>{if(index<0){$('files').click();return}audio.paused?audio.play().catch(()=>{}):audio.pause()};
+$('prev').onclick=()=>audio.currentTime>3?audio.currentTime=0:load(index-1,true);$('next').onclick=()=>load(shuffle?Math.floor(Math.random()*tracks.length):index+1,true);
+$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').classList.toggle('active',shuffle)};
+$('repeat').onclick=()=>{repeat=(repeat+1)%3;$('repeat').classList.toggle('active',repeat>0);$('repeat').textContent=repeat===2?'↻¹':'↻'};
+$('like').onclick=()=>{liked=!liked;paint()};$('volume').oninput=e=>audio.volume=+e.target.value;
+$('seek').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=(+e.target.value/1000)*audio.duration};
+audio.ontimeupdate=()=>{if(Number.isFinite(audio.duration)){$('seek').value=audio.currentTime/audio.duration*1000;$('elapsed').textContent=fmt(audio.currentTime)}};
+audio.onloadedmetadata=()=>{$('total').textContent=fmt(audio.duration)};audio.onplay=paint;audio.onpause=paint;
+audio.onended=()=>{if(repeat===2){audio.currentTime=0;audio.play()}else if(repeat===1||index<tracks.length-1)load(shuffle?Math.floor(Math.random()*tracks.length):index+1,true);else paint()};
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body></html>
